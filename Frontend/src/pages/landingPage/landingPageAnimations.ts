@@ -5,4 +5,4 @@ const landingPageAnimations = () =>{
 
 }
 
-export default landingPageAnimations
+export default landingPageAnimationscle

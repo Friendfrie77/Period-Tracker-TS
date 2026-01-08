@@ -1,5 +1,6 @@
-@import './variables';
-
+@use './variables' as *;
+@use "sass:color";
+@use '../../abstracts/variables' as *;
 .rbc-row {
   display: flex;
   flex-direction: row;
@@ -28,7 +29,7 @@
   color: $event-bg;
   &:hover,
   &:focus {
-    color: darken($event-bg, 10%);
+    color: color.adjust($event-bg, $lightness: -10%);
   }
 }
 
@@ -102,9 +103,9 @@
 .rbc-day-bg {
   flex: 1 0 0%;
 
-  & + & {
+  // & + & {
     // border-left: 1px solid $cell-border;
-  }
+  // }
 
   .rbc-rtl & + & {
     border-left-width: 0;

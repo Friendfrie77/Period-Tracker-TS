@@ -35,9 +35,9 @@ const Nav: React.FC = () =>{
         };
     })
     //animations
-    useEffect(() =>{
-        xShiftFadeIn(".nav-container")
-    })
+    // useEffect(() =>{
+    //     xShiftFadeIn(".nav-container")
+    // })
     const navBar = (
         <header>
             <nav className = 'nav'>

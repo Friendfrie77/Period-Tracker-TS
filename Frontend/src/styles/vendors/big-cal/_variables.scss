@@ -1,4 +1,6 @@
-$out-of-range-color: lighten(#333, 40%) !default;
+@use 'sass:color';
+
+$out-of-range-color: adjust(#333, 40%) !default;
 $out-of-range-bg-color: transparent !default;
 
 $calendar-border: #ddd !default;
@@ -15,7 +17,7 @@ $date-selection-bg-color: rgba(0, 0, 0, 0.1) !default;
 
 $event-bg: #8FDDC3 !default;
 // $event-bg: #8FDDC3 !default;
-$event-border: darken(#3174ad, 10%) !default;
+$event-border: adjust(#3174ad, 10%) !default;
 $event-outline: #3b99fc !default;
 $event-color: #fff !default;
 $event-border-radius: 5px !default;
@@ -31,3 +33,19 @@ $current-time-color: #74ad31 !default;
 $rbc-css-prefix: rbc-i !default;
 
 $today-highlight-bg: pink !default;
+
+.rbc-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbc-abs-full {
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}

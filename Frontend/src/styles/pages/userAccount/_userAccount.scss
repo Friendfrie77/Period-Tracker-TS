@@ -76,7 +76,7 @@
         pointer-events: none;
         border-bottom: 1px solid $textcolor;
         color: $textcolor;
-        transform: all 0.3s ease;
+        transition: all 0.3s ease;
         &:disabled{
           opacity: .5;
         }
@@ -86,16 +86,16 @@
           height: 100%;
           width: 100%;
           opacity: 0%;
-          border-bottom: 3px solid $color6;
+        //   border-bottom: 3px solid $color6;
           left: 0px;
           bottom: -1;
           transform: translateX(-100%);
-          transform: all 0.3s ease;
+          transition: all 0.3s ease;
         }
         span {
             position: absolute;
-            bottom: 0px;
-            left: 4px;
+            top: -25px;
+            left: 0px;
           }
     }
     .error {
@@ -132,7 +132,7 @@ select:-webkit-autofill:focus {
   }
 }
 
-.text-field-lable{
+.text-field-label{
     position: absolute;
     bottom: 0px;
     left: 0px;
@@ -140,17 +140,17 @@ select:-webkit-autofill:focus {
     pointer-events: none;
     border-bottom: 1px solid $textcolor;
     color: $textcolor;
-    transform: all 0.3s ease;
+    transition: all 0.3s ease;
     &:after {
       content: "";
       position: absolute;
       height: 100%;
       width: 100%;
-      border-bottom: 3px solid $color6;
+    //   border-bottom: 3px solid red;
       left: 0px;
       bottom: -1;
       transform: translateX(-100%);
-      transform: all 0.3s ease;
+      transition: all 0.3s ease;
     }
 }
 
@@ -166,6 +166,9 @@ select:-webkit-autofill:focus {
 .span-error {
     border: 1px solid red !important;
     color: red !important;
+}
+.input-valid{
+  border: 1px solid green !important;
 }
 .hr-fullpage{
     width: 100%;

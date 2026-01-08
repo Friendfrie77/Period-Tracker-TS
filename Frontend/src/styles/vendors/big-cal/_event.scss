@@ -1,4 +1,6 @@
-@import './variables';
+@use '../../abstracts/abstracts' as *;
+@use './variables' as *;
+@use "sass:color";
 
 .rbc-event {
   border: none;
@@ -20,7 +22,7 @@
   }
 
   &.rbc-selected {
-    background-color: darken($event-bg, 10%);
+    background-color: color.adjust($event-bg, $lightness: -10%);
   }
 
   &:focus {

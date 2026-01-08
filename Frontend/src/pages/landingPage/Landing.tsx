@@ -14,9 +14,9 @@ import {indexCardColors} from "../../assets/contentObjects/indexPage/other"
 import {carouselImgs} from "../../assets/contentObjects/indexPage/imgs"
 
 const LandingPage: React.FC = () =>{
-    useEffect(() =>{
-        xShiftFadeIn(".hero-wrapper")
-    })
+    // useEffect(() =>{
+    //     xShiftFadeIn(".hero-wrapper")
+    // })
     const navigate = useNavigate();
     const {loginModalOpen, registerModalOpen, localModalOpen, toggleLocalModal, toggleRegisterCall, toggleNavCall} = useOpenModals();
     const demoAccount = () =>{

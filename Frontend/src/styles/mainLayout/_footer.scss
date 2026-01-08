@@ -15,5 +15,29 @@ footer{
 }
 
 .footer-info{
-    background-color: $color5;
+    background-color: $login-input-background;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    font-size: 1rem;
+    text-align: center;
+    margin: auto;
+}
+
+.footer-info-ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: fit-content;
+    li{
+        margin: 0;
+        padding: 0;
+ 
+    }
+}
+
+.footer-info-button{
+    border: none;
+    background-color: transparent;
+    color: $textcolor;
 }

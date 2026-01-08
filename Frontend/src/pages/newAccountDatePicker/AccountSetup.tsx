@@ -56,7 +56,7 @@ const AccountSetup: React.FC = () =>{
     })
     const {state} = useLocation();
     const userAuth = isAuth();
-    console.log(_id)
+    console.log(id)
     const content = isLoading? <Spinner /> : (
         <main className="content-no-nav flex-center">
             <section className="flex-center account-setup-wrapper">
@@ -81,7 +81,7 @@ const AccountSetup: React.FC = () =>{
                     ranges={date}
                 />
                 {userAuth ?(
-                    <button type='submit' className="button reg-button" onClick={_id == 'localUser' ? localAccountButton : accountInfoButton}>Next</button>
+                    <button type='submit' className="button reg-button" onClick={id == 'localUser' ? localAccountButton : accountInfoButton}>Next</button>
                 ): (
                     <Form 
                         onSubmit={demoAccountbutton}
