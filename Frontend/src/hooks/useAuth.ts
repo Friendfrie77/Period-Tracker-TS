@@ -152,6 +152,7 @@ const useAuth =() =>{
     const deleteAccount = async(role:string, email?:string) =>{
         loading();
         if(role == 'localAccount'){
+            
             dispatch(setLogout())
         }else{
             const data={id, role, email}

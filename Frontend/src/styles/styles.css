@@ -489,6 +489,13 @@ footer a {
   color: #eae8ff;
 }
 
+.footer-link {
+  font-size: 1rem;
+}
+.footer-link:first-of-type {
+  margin-right: 1rem;
+}
+
 .content-flex-row {
   display: flex;
   flex-direction: row;
@@ -2221,11 +2228,17 @@ input[type=date] {
   padding: 16px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 @media (max-width: 768px) {
   .modal-box {
     width: 95%;
   }
+}
+
+.modal-box div {
+  display: flex;
+  justify-content: space-evenly;
 }
 
 .modal-text {
@@ -2497,11 +2510,13 @@ input[type=date] {
   font-size: var(--fs-subheader);
 }
 
-.outline-feature {
-  background-color: hsla(162, 100%, 68%, 0.2);
-  border-radius: 5px;
-  padding: 5px;
-  box-shadow: 0px 5px 0px hsl(248, 44%, 21%);
+@media (min-width: 1000px) {
+  .outline-feature {
+    background-color: hsla(162, 100%, 68%, 0.2);
+    border-radius: 5px;
+    padding: 5px;
+    box-shadow: 0px 5px 0px hsl(248, 44%, 21%);
+  }
 }
 
 .img-carousel-wrapper {
@@ -2984,6 +2999,27 @@ select:-webkit-autofill:focus {
 
 .date-divs {
   width: 50%;
+}
+
+:root {
+  --fs-welcome: clamp(2.5rem, calc(6vw + 1rem), 4.5rem);
+  --fs-header: clamp(2rem, calc(5vw + 0.5rem), 4.5rem);
+  --fs-subheader: clamp(1.6rem, calc(3vw + 0.2rem), 2rem);
+  --fs-horizontal-cal: clamp(1rem, calc(3vw + 0.5rem), 3rem);
+  --fs-hero: clamp(1.8rem, calc(3vw + 0.2rem), 3.25rem);
+  --fs-hero-button: clamp(1rem, calc(3vw + 0.5rem), 2.5rem);
+  --fs-info-card: clamp(1.5rem, calc(2vw + 0.2rem), 2rem);
+  --fs-body: 1.5rem;
+  --fs-cal: 1.5rem;
+  --fs-signup: 1.15rem;
+}
+
+@media screen and (max-width: 535px) {
+  :root {
+    --fs-cal: 0.9rem;
+    --fs-body: 1.2rem;
+    --fs-signup: 1rem;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map */

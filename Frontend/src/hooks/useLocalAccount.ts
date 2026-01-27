@@ -57,7 +57,7 @@ const useLocalAccount = () =>{
         }
     }
 
-    const validateUserInfo = (userInfo) =>{
+    const validateUserInfo = (userInfo:any) =>{
         const validatedUserInfo:localUserFile = []; 
         userInfo.forEach((data) =>{
             const start = data["Start Date"] || data['startDate']

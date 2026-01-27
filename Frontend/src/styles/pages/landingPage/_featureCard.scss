@@ -11,11 +11,12 @@
 }
 
 .outline-feature{
-    background-color: hsla(162, 100%, 68%, 0.2);
-    border-radius: 5px;
-    padding: 5px;
-    box-shadow: 0px 5px 0px hsla(248, 44%, 21%, 1);  
-
+    @media (min-width:1000px) {
+        background-color: hsla(162, 100%, 68%, 0.2);
+        border-radius: 5px;
+        padding: 5px;
+        box-shadow: 0px 5px 0px hsla(248, 44%, 21%, 1);  
+    }
 }
 .img-carousel-wrapper{
     min-width: 30%;

@@ -41,3 +41,10 @@ footer{
     background-color: transparent;
     color: $textcolor;
 }
+
+.footer-link{
+    font-size: 1rem;
+    &:first-of-type{
+        margin-right: 1rem;
+    }
+}

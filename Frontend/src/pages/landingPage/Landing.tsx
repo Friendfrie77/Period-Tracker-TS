@@ -132,21 +132,10 @@ const LandingPage: React.FC = () =>{
                 />
                 <section className = 'feature-card'>
                     <div className = 'flex-row-to-col flex-center features-list'>
+                        <h1>Simple to Set Up at Home</h1>
+                        <p className="feature-text">Are you tech-savvy or just looking for a period app that you can self-host so you know where your data is going? We offer a full guide on how to set up the app using Docker. This allows you to have all the features of the full app while having the privacy and control of running it locally. You can find the guide below.</p>
                     </div>
                 </section>
-                <IndexInfoCard 
-                    styles={{ backgroundColor: indexCardColors.color2, color: indexCardColors.textColor }}
-                    contentTypeOne='txt'
-                    txtContentType='text'
-                    hasButton={false}
-                    buttonLink = {false}
-                    link = 'https://github.com/Friendfrie77/Period-Tracker-TS'
-                    linkTxt='Find out more here'
-                    txtHeader="Simple to Set Up at Home"
-                    txtContent="Are you tech-savvy or just looking for a period app that you can self-host so you know where your data is going? We offer a full guide on how to set up the app using Docker. This allows you to have all the features of the full app while having the privacy and control of running it locally. You can find the guide below." 
-                    hasLink={true}
-                    linkTarget="_blank"
-                />
             </section>
             {loginModalOpen &&
                 <PageFade>

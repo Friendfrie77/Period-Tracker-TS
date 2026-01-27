@@ -57,13 +57,17 @@ const register = async (req, res) =>{
 }
 
 const deleteAccount = async(req, res) =>{
-    const {_id, email, role} : reqBodyType = req.body;
+    const {id, email, role} : reqBodyType = req.body;
     const userRole = checkUserRole.setRole(role)
-    // if(userRole === user){
-        
-    // }
-    // userRole.deleteOne({_id: _id}).exec();
-    res.status(200).json({message: "User Deleted"})
+    if(userRole === user){
+        user.deleteOne({_id:id}).exec();
+        if(await user.findById(id).exec() === null){
+            res.status(200).json({message: "User Deleted"})
+        }else{
+            res.status(200).json({message: "Error has occurred"})
+        }
+    }
+    res.status(200).json({message: "Error has occurred"})
 }
 
 const changePassword = async(req, res) =>{

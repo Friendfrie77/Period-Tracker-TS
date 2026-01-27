@@ -88,16 +88,16 @@ const useData = () =>{
             const sortedData = sortaArrayData(data)
             const cycle = calcCycle(sortedData);
             const avgLength = calcAvgLength(sortedData)
-            console.log(`cycle: ${cycle}, avgLength: ${avgLength}`)
+            // console.log(`cycle: ${cycle}, avgLength: ${avgLength}`)
             dispatch(setPeriodCycleLength({cycle: cycle, avgLength: avgLength}))
             const isActive = isPeriodActive(data);
             if(isActive && (typeof isActive !== 'boolean')){
-                console.log('is in active')
+                // console.log('is in active')
                 dispatch(setCurrentPeriod(isActive))
                 return true
             }else{
                 const estimatedPeriodDates = estimatePeriodDates(sortedData, cycle, avgLength)
-                console.log(estimatedPeriodDates)
+                // console.log(estimatedPeriodDates)
                 if(typeof estimatedPeriodDates !== 'boolean'){
                     dispatch(setCurrentPeriod(estimatedPeriodDates))
                 }
@@ -114,7 +114,7 @@ const useData = () =>{
             if(Array.isArray(data)){
                 const lastIndex = calcNumberPeriods(data) - 1
                 if(currentDate.isBetween(data[lastIndex].startDate, data[lastIndex].endDate, null, "[]")){
-                    console.log('is here')
+                    // console.log('is here')
                     return {startDate: data[lastIndex].startDate.toString(), endDate: data[lastIndex].endDate.toString(), canBleed: true, isBleeding: false}
                 }
                 return false
@@ -161,8 +161,6 @@ const useData = () =>{
     }
 
     const updateUsersPeriods = async (newPeriod:previousPeriod, action:updateAction) =>{
-        console.log(newPeriod)
-        console.log(newPeriod.length)
         if(newPeriod.length === 0 && action == 'update'){
             setMessageState('No new periods to save', 'error')
             return
