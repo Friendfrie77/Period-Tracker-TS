@@ -17,20 +17,18 @@ const Footer: React.FC = () =>{
                         <span>About</span>
                         <ul className="footer-info-ul ">
                             <li><NavLink to="/privacy">Private Policy</NavLink></li>
-                            <li><NavLink to="/">FAQ</NavLink></li>
-                            <li><NavLink to="/localaccountinfo">Local Account FAQ</NavLink></li>
+                            <li><NavLink to="/faq">FAQ</NavLink></li>
                         </ul>
                     </div>
-            
-                        <div className="footer-info-section flex-center">
-                            <span>Account Control</span>
-                            <ul className="footer-info-ul">
-                                <li><button className="footer-info-button" onClick={toggleLoginCall}>Login</button></li>
-                                <li><button className="footer-info-button" onClick={toggleRegisterCall}>Register</button></li>
-                                <li><button className="footer-info-button" onClick={toggleLocalModal}>Local Account</button></li>
-                                <li><button className="footer-info-button">Demo</button></li>
-                            </ul>
-                        </div>
+                    <div className="footer-info-section flex-center">
+                        <span>Account Control</span>
+                        <ul className="footer-info-ul">
+                            <li><button className="footer-info-button" onClick={toggleLoginCall}>Login</button></li>
+                            <li><button className="footer-info-button" onClick={toggleRegisterCall}>Register</button></li>
+                            <li><button className="footer-info-button" onClick={toggleLocalModal}>Local Account</button></li>
+                            <li><button className="footer-info-button">Demo</button></li>
+                        </ul>
+                    </div>
                 </section>
                 <span>&copy; {year} <a href='albertfriend.dev' target='_blank' rel = 'noopener noreferrer'>Red Moon Diary</a></span>
                 </>

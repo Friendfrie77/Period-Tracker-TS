@@ -1,2 +1,34 @@
+@use "sass:color";
 @use '../../abstracts/abstracts' as *;
 
+
+.privacy-div{
+    background-color: $color4;
+    padding: $box-padding;
+    margin-bottom: 1rem;
+    border-radius: $radius;
+    box-shadow: $drop-shadow-wrappers;
+    max-width: 100%;
+    line-height: 1.6;
+
+    &:first-of-type{
+        margin-top: 1rem;
+    }
+    span{
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+    p{
+        padding-left: 30px;
+    }
+}
+
+.changes{
+    background-color: color.change($color4, $alpha:0.60);
+    span{
+        font-size: 1rem;
+    }
+    p{
+        font-size: .75rem;
+    }
+}

@@ -19,9 +19,12 @@ footer{
     max-width: 1400px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-    font-size: 1rem;
     text-align: center;
     margin: auto;
+    align-items: start;
+    div span{
+        font-size: 1.4rem
+    }
 }
 
 .footer-info-ul{
@@ -31,8 +34,8 @@ footer{
     width: fit-content;
     li{
         margin: 0;
-        padding: 0;
- 
+        padding: 5px 0px;
+        font-size: 1.2rem;
     }
 }
 

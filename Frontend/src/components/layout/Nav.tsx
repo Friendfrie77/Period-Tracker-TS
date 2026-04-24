@@ -43,7 +43,7 @@ const Nav: React.FC = () =>{
             <nav className = 'nav'>
                 <div className='nav-container'>
                     <div className='logo'>
-                        <img src = {logo2} height='50px' width='50px'></img>
+                        <NavLink to='/'><img src = {logo2} height='50px' width='50px'></img></NavLink>
                     </div>
                     <input id = 'mobile-nav-toggle' type ='checkbox' />
                     <label className='mobile-nav-container' htmlFor='mobile-nav-toggle'>

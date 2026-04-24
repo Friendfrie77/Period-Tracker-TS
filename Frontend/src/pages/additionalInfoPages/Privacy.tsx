@@ -1,3 +1,4 @@
+import UserAccountModals from "../../components/layout/UserAccountModals";
 const PrivacyPage: React.FC = () =>{
    const content = (
    <>
@@ -7,13 +8,13 @@ const PrivacyPage: React.FC = () =>{
          <h1 className="center-align">Red Mood Diary Privacy Policy</h1>
          <h2>Effective Date: June 30, 2025 </h2>
          <p>Red Mood Diary (“we,” “our,” or “us”) respects your privacy. This Privacy Policy explains how we collect, use, and protect your information when you use our website or services.</p>
-         <div>
+         <div className="privacy-div">
             <span>1. Information We Collect</span>
             <ol>
                <li><b>Personal Information</b>: We store any personal information that we collect during sign up. Please note if you are running the app without an account none of your data gets sent to our servers.</li>
             </ol>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>2. How We Use Your Information</span>
             <ol>
                <li>We do not sell any personal information to anyone.</li>
@@ -23,11 +24,11 @@ const PrivacyPage: React.FC = () =>{
                <li><b>Phone number:</b> Phone numbers are only used for sending notifications, when you opt out from notifcations they are deleted from our database.</li>
             </ol>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>3. Data Retention</span>
             <p>We retain your personal data only as long as your account is active or as needed to provide services. You may delete your account at any time, which permanently removes your data from our systems.</p>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>4. Security</span>
             <ol>
                <li>All data sent and received to us is fully encrypted.</li>
@@ -35,9 +36,8 @@ const PrivacyPage: React.FC = () =>{
                <li>Administrative access is limited to the application owner and used only for maintenance and support.</li>
             </ol>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>5. Your Rights</span>
-            You have the rights to:
             <ol>
                <li>Access your data</li>
                <li>Correct inaccurate data</li>
@@ -45,19 +45,20 @@ const PrivacyPage: React.FC = () =>{
                <li>Download a copy of your data</li>
             </ol>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>8. Childrens Privacy</span>
             <p>Red Mood Diary is not intended for children under 13. <br/> We do not knowingly collect personal information from children.</p>
          </div>
-         <div>
+         <div className="privacy-div">
             <span>9. Cookies and Local Storage</span>
             <p>We use local storage or cookies only for authentication and app functionality. <br/>We do not use advertising or tracking cookies.</p>
          </div>
-         <div>
+         <div className="privacy-div changes">
             <span>10. Changes to This Policy</span>
             <p>We may update this Privacy Policy from time to time. <br/> Changes will be posted on this page with an updated effective date.</p>
          </div>
       </section>
+      <UserAccountModals></UserAccountModals>
     </main>
    </>
    ) 

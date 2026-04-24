@@ -1,7 +1,4 @@
-import PageFade from "../../components/layout/PageFade";
-import LoginModal from "../../components/modal/LoginModal";
-import RegisterModal from "../../components/modal/RegisterModal";
-import LocalModal from "../../components/modal/LocalModal";
+import UserAccountModals from "../../components/layout/UserAccountModals";
 import IndexInfoCard from "../../components/indexPageCard/InfoCard";
 import { useOpenModals } from "../../hooks/useOpenModals";
 import CarouselWrapper from "../../components/carousel/Carousel";
@@ -18,7 +15,7 @@ const LandingPage: React.FC = () =>{
     //     xShiftFadeIn(".hero-wrapper")
     // })
     const navigate = useNavigate();
-    const {loginModalOpen, registerModalOpen, localModalOpen, toggleLocalModal, toggleRegisterCall, toggleNavCall} = useOpenModals();
+    const {toggleLocalModal, toggleRegisterCall, toggleNavCall} = useOpenModals();
     const demoAccount = () =>{
         toggleNavCall();
         navigate('/accountsetup',{state: {fromApp: true}} )
@@ -137,21 +134,7 @@ const LandingPage: React.FC = () =>{
                     </div>
                 </section>
             </section>
-            {loginModalOpen &&
-                <PageFade>
-                    <LoginModal />
-                </PageFade>
-            }
-            {registerModalOpen &&
-                <PageFade>
-                    <RegisterModal />
-                </PageFade>
-            }
-            {localModalOpen &&
-                <PageFade>
-                    <LocalModal />
-                </PageFade>
-            }
+            <UserAccountModals></UserAccountModals>
         </main>
         </>
     );
