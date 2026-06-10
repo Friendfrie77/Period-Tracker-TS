@@ -8,6 +8,7 @@ import AccountSetup from "./pages/newAccountDatePicker/AccountSetup";
 import UserProfile from "./pages/userProfile/UserProfile";
 import PrivacyPage from "./pages/additionalInfoPages/Privacy";
 import FAQ from './pages/additionalInfoPages/FAQ'
+import Docker from "./pages/additionalInfoPages/Docker";
 import './styles/styles.css';
 import { useAppSelector } from "./hooks/useRedux";
 import { MessageProvider } from "./context/MessageContext/MessageContext";
@@ -26,6 +27,7 @@ function App() {
               <Route path = '/' element = {isAuth() ?  <LoggedInUserIndex /> : <LandingPage />} />
               <Route path = '/privacy' element = {<PrivacyPage/>} />
               <Route path ='/faq' element={<FAQ />} />
+              <Route path ='/dockersetup' element={<Docker />} />
               <Route path ='/accountsetup' element = {isNewAccount ? <AccountSetup /> : <Navigate to='/' />} />
               <Route path='/profile' element = {isAuth() ? <UserProfile /> : <Navigate to='/' />} />
               {/* <Route path='/privacy ' element = {<PrivacyPage />} /> */}

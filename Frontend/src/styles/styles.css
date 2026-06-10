@@ -534,6 +534,10 @@ footer a {
   align-items: center;
 }
 
+.flex-items-center {
+  align-items: center;
+}
+
 .flex-row-center {
   justify-content: center;
   align-items: center;
@@ -606,6 +610,14 @@ h4 {
 
 .text-align-center {
   text-align: center;
+}
+
+.dark-text-color * {
+  color: black;
+}
+
+.light-text-color * {
+  color: #eae8ff;
 }
 
 .padding-bottom-1rem {
@@ -2433,6 +2445,8 @@ input[type=date] {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
+  overflow: hidden;
   background-color: #FDEEF4;
   padding: 1rem;
 }
@@ -2443,15 +2457,40 @@ input[type=date] {
 .call-to-action p {
   font-size: var(--fs-body);
 }
-@media (max-width: 768px) {
-  .call-to-action {
-    width: 100%;
-  }
-}
 .call-to-action h1, .call-to-action h2, .call-to-action p {
   text-shadow: rgba(0, 0, 0, 0.4) 0px 5px 10px;
   color: #241e4e;
+  position: relative;
+  z-index: 1;
 }
+@media (max-width: 768px) {
+  .call-to-action {
+    width: 100%;
+    background-color: none;
+  }
+  .call-to-action::before {
+    content: "";
+    position: absolute;
+    background: url("/src/assets/images/hero-test.webp") center;
+    background-size: cover;
+    inset: 0;
+    opacity: 1;
+    z-index: 1;
+  }
+  .call-to-action h1, .call-to-action h2, .call-to-action p {
+    color: #FFFFF0;
+  }
+}
+@media (max-width: 535px) {
+  .call-to-action {
+    background-position: 70%;
+    background-color: #5c0f47;
+  }
+  .call-to-action::before {
+    opacity: 0.85;
+  }
+}
+
 .cta-statement, .cta-new-account {
   width: 75%;
 }
@@ -2467,6 +2506,8 @@ input[type=date] {
   width: 40%;
   height: 4rem;
   font-size: var(--fs-hero-button);
+  position: relative;
+  z-index: 1;
 }
 @media (max-width: 1300px) {
   .cta-button {
@@ -2499,7 +2540,8 @@ input[type=date] {
   .hero-img {
     background: url("/src/assets/images/hero-test.webp") no-repeat right center;
     background-size: cover;
-    height: 50%;
+    height: 100%;
+    display: none;
   }
 }
 

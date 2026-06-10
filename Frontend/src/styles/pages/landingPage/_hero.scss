@@ -21,6 +21,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+    overflow: hidden;
     background-color: $color5;
     padding: $box-padding;
     h1{
@@ -30,15 +32,34 @@
     p{
         font-size: var(--fs-body);
     }
-    @include for-size(tablet-only){
-        width: 100%;
-    }
     h1, h2, p{
         text-shadow: $drop-shadow-wrappers;
         color: $color2;
+        position: relative;
+        z-index: 1;
+    }
+    @include for-size(tablet-only){
+        width: 100%;
+        background-color: none;
+        &::before{
+            content: '';
+            position: absolute;
+            background: url('/src/assets/images/hero-test.webp') center;
+            background-size: cover;
+            inset: 0;
+            opacity: 1;
+            z-index: 1;
+        }
+        h1, h2, p{
+            color: $color1;
+        }
     }
     @include for-size(large-phone-only){
-        
+        background-position: 70%;
+        background-color: $color4;
+        &::before{
+         opacity: .85;   
+        }
     }
 }
 .cta-statement, .cta-new-account{
@@ -54,6 +75,8 @@
     width: 40%;
     height: 4rem;
     font-size: var(--fs-hero-button);
+    position: relative;
+    z-index: 1;
     @include for-size(small-desktop){
         width: 60%;
     }
@@ -84,6 +107,7 @@
     @include for-size(tablet-only){
         background: url('/src/assets/images/hero-test.webp') no-repeat right center;
         background-size: cover;
-        height: 50%;
+        height: 100%;
+        display: none;
     }
 }

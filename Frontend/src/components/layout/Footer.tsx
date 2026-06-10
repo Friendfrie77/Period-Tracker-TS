@@ -18,6 +18,7 @@ const Footer: React.FC = () =>{
                         <ul className="footer-info-ul ">
                             <li><NavLink to="/privacy">Private Policy</NavLink></li>
                             <li><NavLink to="/faq">FAQ</NavLink></li>
+                            <li><NavLink to='/dockersetup'>Docker Setup</NavLink></li>
                         </ul>
                     </div>
                     <div className="footer-info-section flex-center">
