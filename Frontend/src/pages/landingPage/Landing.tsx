@@ -112,7 +112,7 @@ const LandingPage: React.FC = () =>{
                     </div>
                 </section>
                 <IndexInfoCard 
-                    styles={{ backgroundColor: indexCardColors.color2, color: indexCardColors.textColor }}
+                    styles={{ backgroundColor: indexCardColors.color4, color: indexCardColors.textColor }}
                     contentTypeOne='txt'
                     contentTypeTwo='img'
                     txtContentType='text'

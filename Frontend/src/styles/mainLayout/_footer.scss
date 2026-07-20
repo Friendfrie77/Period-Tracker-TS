@@ -19,19 +19,29 @@ footer{
     max-width: 1400px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-    text-align: center;
     margin: auto;
-    align-items: start;
+    justify-items: center;
+    gap: 1.5em;
     div span{
-        font-size: 1.4rem
+        font-size: 1.4rem;
+        color: $color6;
+        font-weight: bold;
+        text-align: center;
     }
 }
-
+.footer-info-list{
+    justify-self: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .footer-info-ul{
     list-style: none;
     margin: 0;
     padding: 0;
     width: fit-content;
+    text-decoration: underline;
     li{
         margin: 0;
         padding: 5px 0px;
@@ -41,8 +51,11 @@ footer{
 
 .footer-info-button{
     border: none;
-    background-color: transparent;
     color: $textcolor;
+    background-color: transparent;
+    text-decoration: underline;
+    text-align: center;
+    width: 100%;
 }
 
 .footer-link{

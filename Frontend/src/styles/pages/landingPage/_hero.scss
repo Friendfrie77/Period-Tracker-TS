@@ -44,7 +44,7 @@
         &::before{
             content: '';
             position: absolute;
-            background: url('/src/assets/images/hero-test.webp') center;
+            background:  linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('/src/assets/images/hero-test.webp') center;
             background-size: cover;
             inset: 0;
             opacity: 1;

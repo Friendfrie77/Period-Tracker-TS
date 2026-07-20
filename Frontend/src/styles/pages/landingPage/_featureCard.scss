@@ -55,14 +55,15 @@
         width: 100%;
     }
 }
+
 .feature{
     display: flex;
-    @media (max-width:1000px) {
+    margin-bottom: 15px;
+    &{@media (max-width:1000px) {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-    }
-    margin-bottom: 15px;
+    }}
 }
 
 .feature-text{

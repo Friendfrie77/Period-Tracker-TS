@@ -467,12 +467,23 @@ footer a {
   max-width: 1400px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  text-align: center;
   margin: auto;
-  align-items: start;
+  justify-items: center;
+  gap: 1.5em;
 }
 .footer-info div span {
   font-size: 1.4rem;
+  color: #5cffc9;
+  font-weight: bold;
+  text-align: center;
+}
+
+.footer-info-list {
+  justify-self: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .footer-info-ul {
@@ -480,6 +491,7 @@ footer a {
   margin: 0;
   padding: 0;
   width: fit-content;
+  text-decoration: underline;
 }
 .footer-info-ul li {
   margin: 0;
@@ -489,8 +501,11 @@ footer a {
 
 .footer-info-button {
   border: none;
-  background-color: transparent;
   color: #eae8ff;
+  background-color: transparent;
+  text-decoration: underline;
+  text-align: center;
+  width: 100%;
 }
 
 .footer-link {
@@ -2224,7 +2239,7 @@ input[type=date] {
   pointer-events: none;
 }
 .card-cta-button:hover {
-  background-color: #5c0f47;
+  background-color: #241e4e;
 }
 
 .card-cta-button-container {
@@ -2246,15 +2261,14 @@ input[type=date] {
   flex-direction: column;
   justify-content: center;
 }
+.modal-box div {
+  display: flex;
+  justify-content: space-evenly;
+}
 @media (max-width: 768px) {
   .modal-box {
     width: 95%;
   }
-}
-
-.modal-box div {
-  display: flex;
-  justify-content: space-evenly;
 }
 
 .modal-text {
@@ -2471,7 +2485,7 @@ input[type=date] {
   .call-to-action::before {
     content: "";
     position: absolute;
-    background: url("/src/assets/images/hero-test.webp") center;
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("/src/assets/images/hero-test.webp") center;
     background-size: cover;
     inset: 0;
     opacity: 1;

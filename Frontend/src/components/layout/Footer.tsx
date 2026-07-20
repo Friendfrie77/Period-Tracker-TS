@@ -13,15 +13,15 @@ const Footer: React.FC = () =>{
             {!isAuth() ?(
                 <>
                 <section className="footer-info">
-                    <div className="footer-info-section flex-center">
+                    <div className="footer-info-list">
                         <span>About</span>
-                        <ul className="footer-info-ul ">
+                        <ul className="footer-info-ul">
                             <li><NavLink to="/privacy">Private Policy</NavLink></li>
                             <li><NavLink to="/faq">FAQ</NavLink></li>
                             <li><NavLink to='/dockersetup'>Docker Setup</NavLink></li>
                         </ul>
                     </div>
-                    <div className="footer-info-section flex-center">
+                    <div className="footer-info-list">
                         <span>Account Control</span>
                         <ul className="footer-info-ul">
                             <li><button className="footer-info-button" onClick={toggleLoginCall}>Login</button></li>
