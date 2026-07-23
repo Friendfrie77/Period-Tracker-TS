@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     grid-template-rows: repeat(6, 1fr); 
-    background-color: $color4;
+    background-color: $color3;
     width: 75%;
     height: 80%;
     position: relative;
@@ -86,7 +86,7 @@
           height: 100%;
           width: 100%;
           opacity: 0%;
-        //   border-bottom: 3px solid $color6;
+        //   border-bottom: 3px solid $color4;
           left: 0px;
           bottom: -1;
           transform: translateX(-100%);
@@ -128,7 +128,7 @@ select:-webkit-autofill:focus {
   font-size: 2.5rem;
   grid-area: 1/7/1/7;
   &:hover {
-    color: $color5;
+    color: $color1;
   }
 }
 

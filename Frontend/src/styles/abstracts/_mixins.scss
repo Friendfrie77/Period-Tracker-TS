@@ -42,7 +42,6 @@
     border: none;
     border-radius: $radius;
     color: $textcolor;
-    // color: $color2;
     transition: all 0.2s ease-in;
     font-family: $Header-Font;
     &:active {
@@ -51,6 +50,7 @@
     &:hover {
       background-color: $color2;
       border-bottom: #5cffc9;
+      color: $color1
     }
     &:disabled {
       opacity: 50%;

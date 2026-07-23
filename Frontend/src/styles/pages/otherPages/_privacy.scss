@@ -3,7 +3,7 @@
 
 
 .privacy-div{
-    background-color: $color4;
+    background-color: $color3;
     padding: $box-padding;
     margin-bottom: 1rem;
     border-radius: $radius;
@@ -24,7 +24,7 @@
 }
 
 .changes{
-    background-color: color.change($color4, $alpha:0.60);
+    background-color: color.change($color3, $alpha:0.60);
     span{
         font-size: 1rem;
     }

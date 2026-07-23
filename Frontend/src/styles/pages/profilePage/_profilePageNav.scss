@@ -14,7 +14,7 @@
 }
 
 .profile-nav-container-active{
-    background-color: $color4;
+    background-color: $color3;
 }
 
 #profile-mobile-checkbox:checked ~ .profile-checkbox-lable svg{
@@ -22,7 +22,7 @@
 }
 
 .profile-nav{
-    background-color: $color4;
+    background-color: $color3;
     width: $navWidth;
     height: 100%;
     display: flex;

@@ -72,7 +72,7 @@
 .mobile-nav::before,
 .mobile-nav::after {
   display: block;
-  background-color: $color5;
+  background-color: $color1;
   position: absolute;
   height: 4px;
   width: 30px;
@@ -126,10 +126,10 @@
         justify-content: space-evenly;
         position: absolute;
         transform: translateX(calc(-100% - 1rem));
-        top: 59px;
+        top: 75px;
         width: calc(100% + 2rem);
         height: calc(100dvh - 75px);
-        background-color: $color4;
+        background-color: $color3;
         opacity: 1;
         transition: cubic-bezier(0.23, 1, 0.32, 1) .35s;
         -webkit-overflow-scrolling:touch;
@@ -149,7 +149,7 @@
         text-decoration: none;
         color: $textcolor;
         &:hover{
-            color: $color4;
+            color: $color3;
         }
     }
 }
@@ -163,7 +163,7 @@
     border: none;
     color: $textcolor;
     &:hover{
-        color: $color5;
+        color: $color1;
     }
 }
 .nav-cta{

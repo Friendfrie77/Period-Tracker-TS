@@ -386,7 +386,7 @@ select {
     justify-content: space-evenly;
     position: absolute;
     transform: translateX(calc(-100% - 1rem));
-    top: 59px;
+    top: 75px;
     width: calc(100% + 2rem);
     height: calc(100dvh - 75px);
     background-color: #5c0f47;
@@ -440,6 +440,7 @@ select {
 .nav-cta:hover {
   background-color: #241e4e;
   border-bottom: #5cffc9;
+  color: #FDEEF4;
 }
 .nav-cta:disabled {
   opacity: 50%;
@@ -1989,7 +1990,7 @@ button.rbc-input::-moz-focus-inner {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #FFFFF0;
+  background-color: #FDEEF4;
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
@@ -2049,6 +2050,7 @@ input:checked + .slider:before {
 .button:hover {
   background-color: #241e4e;
   border-bottom: #5cffc9;
+  color: #FDEEF4;
 }
 .button:disabled {
   opacity: 50%;
@@ -2070,6 +2072,7 @@ input:checked + .slider:before {
 .button-large:hover {
   background-color: #241e4e;
   border-bottom: #5cffc9;
+  color: #FDEEF4;
 }
 .button-large:disabled {
   opacity: 50%;
@@ -2233,6 +2236,7 @@ input[type=date] {
 .card-cta-button:hover {
   background-color: #241e4e;
   border-bottom: #5cffc9;
+  color: #FDEEF4;
 }
 .card-cta-button:disabled {
   opacity: 50%;
@@ -2492,7 +2496,7 @@ input[type=date] {
     z-index: 1;
   }
   .call-to-action h1, .call-to-action h2, .call-to-action p {
-    color: #FFFFF0;
+    color: #FDEEF4;
   }
 }
 @media (max-width: 535px) {
