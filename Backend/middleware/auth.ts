@@ -1,21 +1,22 @@
-import jwt from "jsonwebtoken"
-import dotenv from "dotenv";
-dotenv.config();
+import jwt , {JwtPayload}  from "jsonwebtoken"
+import { Request, Response, NextFunction  } from 'express';
+import secret from "../utils/checkSecret.js"
 
-const veriftyToken = async (req, res, next) =>{
+
+const veriftyToken = async (req: Request, res: Response, next : NextFunction) =>{
     try{
-        let token:string = req.header('Authorization');
+        let token = req.header('Authorization');
         if(!token){
-            return res.status(403).json({message:'Access Denied'});
+            return res.status(401).json({message:'Access Denied'});
         }
         if(token.startsWith("Bearer ")){
             token = token.slice(7, token.length).trimStart()
         }
-        const verified = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET)
-        req.user = verified;
+        const verified = jwt.verify(token, secret) as JwtPayload
+        req.userId = verified.id;
         next();
     }catch(error){
-        res.status(500).json({error : error.message})
+        res.status(500).json({error : "Something went wrong"})
     }
 }
 

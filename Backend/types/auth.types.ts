@@ -1,5 +1,11 @@
 export type changePasswordReq = {
-    id: string, 
     oldPassword: string,
     newPassword: string
+}
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: string;
+    }
+  }
 }

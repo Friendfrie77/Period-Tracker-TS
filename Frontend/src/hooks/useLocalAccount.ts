@@ -21,17 +21,17 @@ const useLocalAccount = () =>{
                 const isVaildFormat = await parseUserFile(userFile)
                 if(!isVaildFormat){
                     setMessageState('Invaild File Format', 'error')
-                    return {isVaild: false, hasData: null, data: null}
+                    return {isVaild: false, data: null}
                 }else{
                     setMessageState(null, null)
-                    return {isVaild: true, hasData: true ,data: isVaildFormat}
+                    return {isVaild: true, data: isVaildFormat}
                 }
             }else{
                 setMessageState('Invalid File', 'error')
-                return {isVaild: false, hasData: null, data: null}
+                return {isVaild: false, data: null}
             }
         }else{
-            return {isVaild: true, hasData: false, data: null}
+            return {isVaild: true,data: null}
         }
     }
 

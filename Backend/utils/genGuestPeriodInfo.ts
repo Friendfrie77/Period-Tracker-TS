@@ -1,10 +1,7 @@
 import dayjs from "dayjs"
+import type { previousPeriod } from "../types/types.js";
 
-type  periodType = {
-    startDate: string,
-    endDate: string
-}
-type guestPeriodInfo = periodType[] | undefined;
+type guestPeriodInfo = previousPeriod;
 const todaysDate:Date = new Date();
 let [cycle, avgLength] = [25, 5];
 const addRandomDays = (dayToAdd:number, num:number) =>{

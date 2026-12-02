@@ -2,38 +2,37 @@ import user from "../mongoose-schmea/User.js";
 import demoSchema from "../mongoose-schmea/Demo.js";
 import jwt from 'jsonwebtoken';
 import checkUserRole from '../utils/checkUserRole.js';
-import type {reqBodyType} from "./controllers.type.js";
 import type {changePasswordReq} from "../types/auth.types.js";
+import type {reqAuthBodyType} from "../types/types.js";
+import { Request, Response } from 'express';
+import secret from "../utils/checkSecret.js";
 // import demo from "../mongoose-schmea/Demo.js";
 //types for mongoose 
 type User = typeof user;
 type demo = typeof demoSchema
-
 //Checks user role, returns the mongoose-schmea name needed for that role. 
 
-const login = async (req, res) =>{
-    // type reqBodyType = {email: string, password: string}
-    const {email, password}: reqBodyType = req.body;
+//takes user provided email and password. checks for user in db. if user is found auths password and returns user info + jwt to allow for user to login. If no user found sends error.
+const login = async (req: Request, res: Response) =>{
+    const {email, password}: reqAuthBodyType = req.body;
     const loginUser = await user.findOne({email: email})
     if(!loginUser){
-        //send error
+        res.status(404).json({error: "User not found. Is email correct?"})
     }else{
         loginUser.authPassword(password, (err, same) =>{
             if (err){
                 return res.status(500).json({error: "Authentication error"});
             }if (same){
-                 const accessToken:string = jwt.sign({ id: loginUser._id}, process.env.ACCESS_TOKEN_SECRET)
+                 const accessToken:string = jwt.sign({ id: loginUser._id}, secret)
                  return res.status(201).json({accessToken, user: loginUser})
             }
         })
         
     }
-    // return res.status(201).json({message: 'test'})
 }
 
-const register = async (req, res) =>{
-    // type reqBodyType = {email : string, username: string, password: string};
-    const {email, username, password} : reqBodyType = req.body;
+const register = async (req: Request, res: Response)  =>{
+    const {email, username, password} : reqAuthBodyType = req.body;
     const results = await user.exists({email: email})
     const isNewUser = true
     try{
@@ -47,31 +46,32 @@ const register = async (req, res) =>{
                 role: "User",
             });
             const userID = {id: newUser._id};
-            const accessToken:string = jwt.sign(userID, process.env.ACCESS_TOKEN_SECRET)
+            const accessToken:string = jwt.sign(userID, secret)
             newUser.save();
             res.status(201).json({newUser, accessToken, isNewUser})
         }
     }catch(err){
         console.log(err)
+        res.status(500).json({error:"Whoops something went wrong"})
     }
 }
 
-const deleteAccount = async(req, res) =>{
-    const {id, email, role} : reqBodyType = req.body;
-    const userRole = checkUserRole.setRole(role)
-    if(userRole === user){
-        user.deleteOne({_id:id}).exec();
-        if(await user.findById(id).exec() === null){
-            res.status(200).json({message: "User Deleted"})
-        }else{
-            res.status(200).json({message: "Error has occurred"})
-        }
+const deleteAccount = async(req: Request, res: Response)  =>{
+    const id = req.userId
+    try{
+       const results = await user.findByIdAndDelete(id);
+       if(!results){
+        res.status(404).json({error: "User not found"})
+       }
+       res.status(201).json({message: "User deleted"})
+    } catch(err){
+        res.status(500).json({error: "Whoops something went wrong!"})
     }
-    res.status(200).json({message: "Error has occurred"})
 }
 
-const changePassword = async(req, res) =>{
-    const {id, oldPassword, newPassword} : changePasswordReq = req.body;
+const changePassword = async(req: Request, res: Response)  =>{
+    const id = req.userId
+    const {oldPassword, newPassword} : changePasswordReq = req.body;
     const selectedUser = await user.findById(id)
     if(!selectedUser){
         res.status(500)

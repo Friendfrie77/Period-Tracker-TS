@@ -3,7 +3,7 @@ import demoSchema from "../mongoose-schmea/Demo.js";
 type User = typeof user;
 type Demo = typeof demoSchema
 
-const findUser = async (role: string, id:string) =>{    
+const findsUer = async (role: string, id:string) =>{    
     if(role === "User"){
         const foundUser = await user.findById(id)
         return foundUser

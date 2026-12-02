@@ -1,6 +1,6 @@
-import type {periodType} from "./types";
+import type {previousPeriod} from "./types";
 
-export type localUserFile = periodType | periodType[] | null | undefined;
+export type localUserFile = previousPeriod;
 
 export type updateAction = 'update'| 'delete' | 'file';
 
@@ -13,6 +13,5 @@ export type isActiveReturn = {
 
 export type returnType = {
         isVaild: boolean|undefined,
-        hasData: boolean|null|undefined,
         data: localUserFile|null|undefined
     }

@@ -149,19 +149,16 @@ const useAuth =() =>{
         }
     }
 
-    const deleteAccount = async(role:string, email?:string) =>{
+    const deleteAccount = async() =>{
         loading();
         if(role == 'localAccount'){
-            
             dispatch(setLogout())
         }else{
-            const data={id, role, email}
             const deleteAccountAPICall = await fetch(`${APIURL}/auth/deleteAccount`,{
                 method: 'Post',
                 mode: 'cors',
                 headers:{Authorization: `Bearer ${token}`,
                 "Content-Type": 'application/json'},
-                body: JSON.stringify(data)
             });
             const res = await deleteAccountAPICall.json();
             if(deleteAccountAPICall.ok){
@@ -177,7 +174,7 @@ const useAuth =() =>{
     }
 
     const changePassword = async(newPassword:string, oldPassword:string) =>{
-        const post = {id, oldPassword, newPassword}
+        const post = {oldPassword, newPassword}
         const passwordChangeAPICall = await fetch(`${APIURL}/auth/changePassword`, {
             method: 'POST',
             mode: 'cors',

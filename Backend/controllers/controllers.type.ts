@@ -4,8 +4,8 @@ type  periodType = {
 };
 type previodPeriodType = periodType[]
 
-type reqBodyType = {email?: string, username?: string, password?: string, id?: string, role?: string};
+type reqAuthBodyType = {email: string, password: string, username?: string, id?: string, role?: string};
 
 type localBodyType = periodType[]
 
-export type {previodPeriodType, periodType, reqBodyType, localBodyType}
+export type {previodPeriodType, periodType, reqAuthBodyType, localBodyType}

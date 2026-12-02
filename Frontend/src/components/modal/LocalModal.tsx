@@ -26,7 +26,7 @@ const LocalModal : React.FC = () =>{
             const token = await localAccount(values)
             if(token){
                 toggleLocalModal()
-                if(userInfo.hasData){
+                if(userInfo.data){
                     calcUserData(userInfo.data)
                     navigate('/')
                 }else{

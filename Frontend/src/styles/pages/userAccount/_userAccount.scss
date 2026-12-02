@@ -13,14 +13,6 @@
     box-shadow: $drop-shadow-wrappers;
     border-radius: $radius;
     padding: $box-padding;
-    @include for-size(Desktop){
-        max-width: 1000px;
-    }
-    @include for-size(small-phone){
-        top: 40%;
-        transform: translate(-50%, -40%);
-        height: 100%;
-    }
     form{
         display: flex;
         flex-direction: column;
@@ -36,19 +28,18 @@
         font-size: var(--fs-header);
         padding-bottom: 1.5rem;
     }
-    // button{
-    //     box-shadow: $drop-shadow-wrappers;
-    //     width: 95%;
-    //     height: 2rem;
-    //     margin: 2rem 0px;
-    //     font-size: 1.5rem;
-    //     background-color: $button-color;
-    //     border-radius: $radius;
-    //     border: none;
-    //     color: $textcolor
-    // }
+    @include for-size(Desktop){
+        max-width: 1000px;
+    }
+    @include for-size(small-phone){
+        top: 40%;
+        transform: translate(-50%, -40%);
+        height: 100%;
+    }
+   
     @include for-size(phone-only){
         width: 100%;
+        height: 100%;
     }
 }
 
