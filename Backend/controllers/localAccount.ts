@@ -1,7 +1,7 @@
 import type {localBodyType} from "./controllers.type.js"
 import jwt from 'jsonwebtoken';
 import { Response, Request } from "express";
-import secret from "../utils/checkSecret.js"
+import {secret} from "../utils/checkSecret.js"
 
 const localAccount = async (req:Request, res:Response):Promise<void> => {
     try{

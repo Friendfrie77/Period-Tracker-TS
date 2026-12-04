@@ -1,17 +1,18 @@
 import user from "../mongoose-schmea/User.js";
 import { Request, Response } from 'express';
-import checkUserRole from "../utils/checkUserRole.js";
+
+type User = typeof user;
 
 const updatePeriod = async(req: Request, res: Response) =>{
     const id = req.userId
     const {periodArray} = req.body;
-    const user = await checkUserRole.findUser('User', id)
-    if(!user){
+    const selectedUser = await user.findById(id)
+    if(!selectedUser){
         res.status(500).json({message:"Server has encountered an error"})
     }else{
-        user.previousPeriod = periodArray
-        await user.save()
-        const userSavedPeriods = user.previousPeriod
+        selectedUser.previousPeriod = periodArray
+        await selectedUser.save()
+        const userSavedPeriods = selectedUser.previousPeriod
         return res.status(201).json({message:"Periods saved!", periods: userSavedPeriods })
     }
 }

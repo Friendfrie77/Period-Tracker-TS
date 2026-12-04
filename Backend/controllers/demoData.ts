@@ -2,7 +2,7 @@ import {previodPeriodType} from "./controllers.type.js"
 import genAllPeriods from "../utils/genGuestPeriodInfo.js"
 import demoModel, {DemoDocument}  from "../mongoose-schmea/Demo.js";
 import jwt from 'jsonwebtoken'
-import secret from "../utils/checkSecret.js"
+import {secret} from "../utils/checkSecret.js"
 import { Request, Response } from 'express';
 const setupDemoAccount = async (req: Request, res: Response) =>{
     type reqBodyType= {username:string, loggedPeriods?:previodPeriodType}

@@ -1,9 +1,8 @@
 import {Document, Schema, model} from "mongoose";
 import bcrypt from "bcrypt";
-import dotenv from "dotenv";
 import {userInterface} from "../types/userSchmea.types.js";
-dotenv.config();
-const salt = bcrypt.genSaltSync(parseInt(process.env.BCRPTY_SALT));
+import {saltSecret} from "../utils/checkSecret.js";
+const salt = bcrypt.genSaltSync(parseInt(saltSecret));
 
 const userSchema = new Schema<userInterface>({
     email: {
